@@ -1,7 +1,7 @@
 import unittest
 from validator import validate_transfer 
 
-from TestCurrenncyValidator(unittest.TestCase):
+class TestCurrenncyValidator(unittest.TestCase):
 def test_valid_usd_transfer(self):
   result = validate_transfer(125.5, "USD")
   self.assertTrue(result["valid"])
