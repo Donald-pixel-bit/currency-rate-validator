@@ -1,4 +1,4 @@
-SUPPORTED_CURRENCIES - {"USD", "EUR", "GBP", "NGN", "CAD"}
+SUPPORTED_CURRENCIES = {"USD", "EUR", "GBP", "NGN", "CAD"}
 
 def validate_transfer(amount, currency):
   if currency not in SUPPORTED_CURRENCIES:
