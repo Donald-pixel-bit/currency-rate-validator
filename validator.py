@@ -1,9 +1,19 @@
-SUPPORTED_CURRENCIES = {"USD", "EUR", "GBP", "NGN", "CAD"}
+import unittest
+from validator import validate_transfer
 
-def validate_transfer(amount, currency):
-  if currency not in SUPPORTED_CURRENCIES:
-    return {"valid": False, "reason": f"Unsupported currency: {currency}"}
-    if amount <= 0:
-      return {"valid": False, "reason": "Transfer amount must be positive"}
-      return {"valid": True, "amount": round(float(amount), 2), "currency": currency}
-    
+class TestCurrencyValidator(unittest.TestCase):
+    def test_valid_usd_transfer(self):
+        result = validate_transfer(125.5, "USD")
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["amount"], 125.50)
+
+    def test_unsupported_currency(self):
+        result = validate_transfer(50, "XYZ")
+        self.assertFalse(result["valid"])
+
+    def test_negative_amount(self):
+        result = validate_transfer(-10, "NGN")
+        self.assertFalse(result["valid"])
+
+if __name__ == "__main__":
+    unittest.main()
