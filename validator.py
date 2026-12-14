@@ -5,4 +5,4 @@ def validate_transfer(amount, currency):
         return {"valid": False, "reason": f"Unsupported currency: {currency}"}
     if amount <= 0:
         return {"valid": False, "reason": "Transfer amount must be positive"}
-    return {"Valid": True, "amount": round(float(amount), 2), "currency": currency}
+    return {"valid": True, "amount": round(float(amount), 2), "currency": currency}
